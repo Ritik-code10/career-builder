@@ -1,0 +1,30 @@
+================================================================================
+                      CAREER BUILDER: DEMO WALKTHROUGH SCRIPT
+================================================================================
+
+[Introduction - 0:00 to 0:30]
+"Hello, and welcome to this demonstration of Career Builder, an intelligent, multi-agent vocational helper and career coach. Built for the 'Agents for Good' track using the ADK 2.0 Graph-based Workflow API, Career Builder provides job seekers with private, secure, and expert guidance to optimize resumes, practice mock interviews, and find free upskilling programs."
+
+[The Architecture - 0:30 to 1:15]
+"Let's look at the architecture. When a user submits a query or resume, the data first passes through a strict 'Security Checkpoint' node before reaching any LLM agent. 
+
+Once cleared, it is routed to the Orchestrator Agent. The Orchestrator analyzes the intent and delegates to one of three specialized sub-agents:
+1. The Resume Advisor, which uses a custom MCP tool 'analyze_resume_structure' to scan formatting and style.
+2. The Mock Interviewer, which asks realistic technical and behavioral questions one-at-a-time.
+3. The Course Recommender, which queries our local MCP tools 'get_upskilling_centers' and 'get_free_training_courses' to fetch free training programs and vocational centers.
+
+Crucially, before any output is finalized, it passes through the Human Approval Gate where the workflow interrupts and waits for user confirmation."
+
+[Live Scenario 1: Security Gate - 1:15 to 2:00]
+"Let's see this in action on the local playground. I'll enter a resume containing sensitive information like an email address, phone number, or Social Security Number. 
+Notice that our Security Checkpoint immediately scrubs this PII, replacing it with redaction tokens before passing it to the Orchestrator. This ensures job seeker data remains private.
+If a malicious user attempts to override the system instructions with prompt injection, the security gate flags it, stops the execution, and logs a rejected event in the security audit log."
+
+[Live Scenario 2: Orchestration and Human in the Loop - 2:00 to 2:45]
+"Next, I will ask for help refining my resume. The Orchestrator delegates the request to the Resume Advisor sub-agent. The advisor executes the 'analyze_resume_structure' tool to check the content.
+Now, notice the playground status changes to 'Awaiting User Input'. The Human Approval Gate has interrupted the execution. It presents a message: 'Do you approve these suggested career recommendations and want to proceed? (yes/no)'.
+If I type 'yes', the gate resumes state, finalized recommendations are released, and the output is shown. If I type 'no', the action is safely cancelled."
+
+[Conclusion - 2:45 to 3:00]
+"With Career Builder, we have built a complete, production-ready, secure, and highly-delegated assistant. It successfully demonstrates the power of multi-agent state machines, local MCP tools, and robust security gates. Thank you!"
+================================================================================
