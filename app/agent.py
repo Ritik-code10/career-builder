@@ -29,7 +29,7 @@ logging.basicConfig(level=logging.INFO)
 
 mcp_server_params = StdioServerParameters(
     command="uv",
-    args=["run", "python", "-m", "app.mcp_server"]
+    args=["run", "python", "app/mcp_server.py"]
 )
 
 mcp_resume_tools = McpToolset(
